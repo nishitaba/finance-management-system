@@ -1,0 +1,85 @@
+@startuml
+left to right direction
+skinparam usecase {
+  BackgroundColor<<User>> #E8FFF0
+  BackgroundColor<<Admin>> #E8FFF0
+  BorderColor #0EA989
+  FontColor #E1FFE5
+}
+actor "Guest" as Guest
+actor "Registered\nUser" as User
+actor "Administrator" as Admin
+actor "Auditor" as Auditor
+
+rectangle "VaultFlow System" {
+  usecase (Register) as UC_Register
+  usecase (Login) as UC_Login
+  usecase (Logout) as UC_Logout
+
+  usecase (View Dashboard) as UC_ViewDashboard
+  usecase (View Balance) as UC_ViewBalance
+  usecase (View Transactions) as UC_ViewTxns
+  usecase (Transfer Funds) as UC_Transfer
+  usecase (Deposit Funds) as UC_Deposit
+  usecase (Withdraw Funds) as UC_Withdraw
+  usecase (Download Statement) as UC_Statement
+  usecase (Update Profile) as UC_UpdateProfile
+
+  usecase (Admin Login) as UC_AdminLogin
+  usecase (Admin Dashboard) as UC_AdminDashboard
+  usecase (Manage Users) as UC_ManageUsers
+  usecase (Adjust Account Balance) as UC_AdjustBalance
+  usecase (Delete User) as UC_DeleteUser
+  usecase (View All Transactions) as UC_ViewAllTxns
+  usecase (Export Reports) as UC_ExportReports
+  usecase (View Audit Logs) as UC_AuditLogs
+}
+
+' Relationships
+Guest --> UC_Register
+Guest --> UC_Login
+
+User --> UC_Login
+User --> UC_Logout
+User --> UC_ViewDashboard
+User --> UC_ViewBalance
+User --> UC_ViewTxns
+User --> UC_Transfer
+User --> UC_Deposit
+User --> UC_Withdraw
+User --> UC_Statement
+User --> UC_UpdateProfile
+
+Admin --> UC_AdminLogin
+Admin --> UC_AdminDashboard
+Admin --> UC_ManageUsers
+Admin --> UC_AdjustBalance
+Admin --> UC_DeleteUser
+Admin --> UC_ViewAllTxns
+Admin --> UC_ExportReports
+Admin --> UC_AuditLogs
+
+Auditor --> UC_ViewAllTxns
+Auditor --> UC_AuditLogs
+Auditor --> UC_ExportReports
+
+' includes & extends
+UC_Transfer .> UC_ViewBalance : <<include>>\n(check balance)
+UC_Transfer .> UC_Login : <<include>>\n(authentication)
+UC_Deposit .> UC_Login : <<include>>
+UC_Withdraw .> UC_ViewBalance : <<include>>
+UC_Withdraw .> UC_Login : <<include>>
+
+UC_AdminDashboard .> UC_AdminLogin : <<include>>
+UC_ManageUsers .> UC_AdminDashboard : <<include>>
+UC_ViewAllTxns .> UC_AdminDashboard : <<include>>
+
+' Notes
+note right of UC_Transfer
+  Transfer flow includes:
+  - validate source balance
+  - confirm recipient
+  - create ledger entries (debit/credit)
+end note
+
+@enduml

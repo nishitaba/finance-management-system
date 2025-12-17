@@ -1,0 +1,765 @@
+/* ===== BOOTSTRAP OVERRIDES FOR THEME ===== */
+/* Force dark theme over Bootstrap light defaults */
+/* This file is loaded AFTER style.css to override Bootstrap */
+
+:root {
+  --bg-primary: #0d0d0d;
+  --bg-secondary: #1a1a1a;
+  --card-bg: #141414;
+  --accent: #12c99b;
+  --accent-dark: #0ea989;
+  --text: #e1ffe5;
+  --muted: rgba(225, 255, 229, 0.6);
+  --border: #0f5f4f;
+  --glass: rgba(255, 255, 255, 0.03);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --radius: 12px;
+  --transition: 220ms cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+
+html,
+body {
+  background: var(--bg-primary) !important;
+  color: var(--text) !important;
+}
+
+/* Override Bootstrap light backgrounds */
+.bg-light {
+  background: var(--bg-primary) !important;
+}
+.bg-white {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  ) !important;
+}
+
+/* Navbar overrides */
+.navbar,
+.navbar.navbar-light {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  ) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.6) !important;
+}
+.navbar-light .navbar-brand,
+.navbar-brand {
+  color: var(--text) !important;
+}
+.navbar-light .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Text & Links */
+p,
+li,
+span,
+label,
+.text-body {
+  color: var(--text) !important;
+}
+.text-muted {
+  color: var(--muted) !important;
+}
+a {
+  color: var(--accent) !important;
+}
+a:hover {
+  color: var(--accent-dark) !important;
+}
+
+/* Alerts */
+.alert {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.05) !important;
+  color: var(--text) !important;
+}
+.alert-success {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.05),
+    rgba(18, 201, 155, 0.02)
+  ) !important;
+  border-color: rgba(18, 201, 155, 0.2) !important;
+  color: var(--accent) !important;
+}
+.alert-danger {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 107, 107, 0.05),
+    rgba(220, 53, 69, 0.02)
+  ) !important;
+  border-color: rgba(255, 107, 107, 0.2) !important;
+  color: #ff9999 !important;
+}
+.alert-warning {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 193, 7, 0.05),
+    rgba(255, 193, 7, 0.02)
+  ) !important;
+  border-color: rgba(255, 193, 7, 0.2) !important;
+  color: #ffc107 !important;
+}
+.alert-info {
+  background: linear-gradient(
+    180deg,
+    rgba(23, 162, 184, 0.05),
+    rgba(23, 162, 184, 0.02)
+  ) !important;
+  border-color: rgba(23, 162, 184, 0.2) !important;
+  color: #17a2b8 !important;
+}
+
+/* Tables */
+.table {
+  color: var(--text) !important;
+}
+.table tbody td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+  background: var(--card-bg) !important;
+}
+.table thead th {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.06),
+    rgba(18, 201, 155, 0.02)
+  ) !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+
+/* List groups */
+.list-group-item {
+  background: var(--card-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+  color: var(--text) !important;
+}
+.list-group-item:hover {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 201, 155, 0.02),
+    rgba(255, 255, 255, 0.01)
+  ) !important;
+}
+
+/* Dropdowns */
+.dropdown-menu {
+  background: var(--card-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+.dropdown-item {
+  color: var(--text) !important;
+}
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background: rgba(18, 201, 155, 0.1) !important;
+  color: var(--accent) !important;
+}
+
+/* Badges */
+.badge {
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent-dark)
+  ) !important;
+  color: var(--bg-primary) !important;
+}
+
+/* Pagination */
+.page-link {
+  background: var(--card-bg) !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+  color: var(--accent) !important;
+}
+.page-link:hover {
+  background: rgba(18, 201, 155, 0.1) !important;
+  color: var(--accent) !important;
+}
+.page-item.active .page-link {
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent-dark)
+  ) !important;
+  border-color: var(--accent) !important;
+}
+
+/* Breadcrumbs */
+.breadcrumb {
+  background: var(--card-bg) !important;
+}
+.breadcrumb a {
+  color: var(--accent) !important;
+}
+
+/* Small utility fixes */
+.shadow-sm {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+}
+
+hr {
+  border-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+/* Modal fixes */
+.modal-content {
+  background: linear-gradient(
+    180deg,
+    var(--card-bg),
+    rgba(20, 20, 20, 0.95)
+  ) !important;
+  border: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+.modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03) !important;
+}
+.modal-title {
+  color: var(--text) !important;
+}
+
+/* ===== ADMIN PANEL OVERRIDES (force visual polish) ===== */
+/* Navbar for admin pages */
+.navbar.navbar-light {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.06),
+    rgba(18, 201, 155, 0.02)
+  ) !important;
+  border-bottom: 1px solid rgba(18, 201, 155, 0.08) !important;
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.65) !important;
+}
+.navbar .navbar-brand {
+  color: var(--accent) !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.4px !important;
+}
+
+/* Admin container immediately after navbar (admin pages structure) */
+nav.navbar + .container {
+  margin-top: 18px !important;
+  padding-top: 8px !important;
+}
+
+/* Stat cards */
+.stat-card {
+  padding: 22px 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 20, 20, 0.68),
+    rgba(18, 18, 18, 0.88)
+  ) !important;
+  border: 1px solid rgba(18, 201, 155, 0.08) !important;
+  transition: transform 220ms ease, box-shadow 220ms ease !important;
+}
+.stat-card:hover {
+  transform: translateY(-6px) !important;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(18, 201, 155, 0.06) !important;
+}
+.stat-card .stat-icon {
+  width: 64px !important;
+  height: 64px !important;
+  border-radius: 12px !important;
+  font-size: 22px !important;
+  color: var(--bg-primary) !important;
+  background: linear-gradient(
+    135deg,
+    var(--accent),
+    var(--accent-dark)
+  ) !important;
+  box-shadow: 0 10px 28px rgba(18, 201, 155, 0.2) !important;
+}
+.stat-card .stat-value {
+  font-size: 1.6rem !important;
+  font-weight: 800 !important;
+}
+
+/* Page header and back link */
+.back-link {
+  color: var(--muted) !important;
+  margin-bottom: 12px !important;
+  display: inline-block !important;
+}
+.page-header {
+  color: var(--accent) !important;
+  font-weight: 800 !important;
+  margin-bottom: 18px !important;
+}
+
+/* Table container */
+.table-container {
+  overflow: auto !important;
+  border-radius: 12px !important;
+  padding: 6px !important;
+}
+.table thead th {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.06),
+    rgba(18, 201, 155, 0.02)
+  ) !important;
+  color: var(--text) !important;
+}
+.table tbody td {
+  background: var(--card-bg) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+}
+.table tbody tr:hover td {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 201, 155, 0.02),
+    rgba(255, 255, 255, 0.01)
+  ) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6) !important;
+}
+
+/* Actions */
+.actions-cell {
+  display: flex !important;
+  gap: 10px !important;
+  align-items: center !important;
+}
+.actions-cell .form-control {
+  width: 90px !important;
+  display: inline-block !important;
+}
+.actions-cell .form-select {
+  width: 100px !important;
+  display: inline-block !important;
+}
+.actions-cell .btn {
+  margin-left: 6px !important;
+}
+
+/* Modal footer buttons */
+.modal-footer .btn {
+  min-width: 110px !important;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 768px) {
+  .stat-card {
+    padding: 16px !important;
+  }
+  .stat-card .stat-icon {
+    width: 56px !important;
+    height: 56px !important;
+  }
+  .actions-cell {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .actions-cell .form-control,
+  .actions-cell .form-select {
+    width: 100% !important;
+  }
+}
+
+/* Ensure hero gradient title displays even when other rules use !important */
+.hero-title {
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent-dark)
+  ) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.7) !important;
+}
+
+.hero-title:after {
+  background: linear-gradient(
+    90deg,
+    rgba(18, 201, 155, 0.55),
+    rgba(14, 169, 137, 0.55)
+  ) !important;
+}
+
+/* Fallback: if the browser doesn't support background-clip:text, show a solid emerald color */
+@supports not (-webkit-background-clip: text) {
+  .hero-title {
+    background: none !important;
+    color: var(--accent) !important;
+    -webkit-text-fill-color: unset !important;
+    text-shadow: 0 6px 22px rgba(0, 0, 0, 0.6) !important;
+  }
+  .hero-title:after {
+    display: none !important;
+  }
+}
+
+/* ===== LOGIN & REGISTRATION CARD OVERRIDES ===== */
+/* Force dark emerald theme on all cards */
+.card {
+  background: linear-gradient(
+    135deg,
+    var(--card-bg) 0%,
+    rgba(20, 20, 20, 0.8) 100%
+  ) !important;
+  border: 1px solid rgba(18, 201, 155, 0.15) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 40px rgba(18, 201, 155, 0.08) !important;
+}
+
+/* Auth page body background */
+body.bg-light {
+  background: var(--bg-primary) !important;
+}
+
+/* Card headings */
+.card h3,
+.card h4 {
+  color: var(--accent) !important;
+  font-weight: 700 !important;
+  text-shadow: 0 2px 8px rgba(18, 201, 155, 0.1) !important;
+  margin-bottom: 1.5rem !important;
+}
+
+/* Form controls in cards */
+.card input.form-control,
+.card textarea.form-control,
+.card select.form-select {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.04),
+    rgba(18, 201, 155, 0.01)
+  ) !important;
+  border: 1px solid rgba(18, 201, 155, 0.2) !important;
+  color: var(--text) !important;
+  padding: 12px 14px !important;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.card input.form-control::placeholder,
+.card textarea.form-control::placeholder,
+.card select.form-select::placeholder {
+  color: rgba(225, 255, 229, 0.4) !important;
+}
+
+.card input.form-control:focus,
+.card textarea.form-control:focus,
+.card select.form-select:focus {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.1),
+    rgba(18, 201, 155, 0.03)
+  ) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 20px rgba(18, 201, 155, 0.2),
+    inset 0 2px 8px rgba(18, 201, 155, 0.05) !important;
+  color: var(--text) !important;
+}
+
+/* Card alerts */
+.card .alert {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 201, 155, 0.08),
+    rgba(18, 201, 155, 0.03)
+  ) !important;
+  border: 1px solid rgba(18, 201, 155, 0.25) !important;
+  color: var(--accent) !important;
+  border-radius: 10px !important;
+  padding: 12px 14px !important;
+}
+
+.card .alert-success {
+  background: linear-gradient(
+    135deg,
+    rgba(18, 201, 155, 0.12),
+    rgba(18, 201, 155, 0.05)
+  ) !important;
+  border-color: rgba(18, 201, 155, 0.4) !important;
+  color: var(--accent) !important;
+}
+
+.card .alert-danger {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 107, 107, 0.1),
+    rgba(255, 107, 107, 0.03)
+  ) !important;
+  border-color: rgba(255, 107, 107, 0.3) !important;
+  color: #ff8a8a !important;
+}
+
+/* Card small text and links */
+.card small {
+  color: var(--muted) !important;
+}
+
+.card small a {
+  color: var(--accent) !important;
+  font-weight: 600 !important;
+}
+
+.card small a:hover {
+  color: var(--accent) !important;
+  text-decoration: underline !important;
+}
+
+/* ===== BUTTON OVERRIDES (FORCE BACKGROUNDS) ===== */
+.btn-accent {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 1),
+    rgba(14, 169, 137, 0.95)
+  ) !important;
+  color: var(--bg-primary) !important;
+  box-shadow: 0 8px 24px rgba(18, 201, 155, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.btn-accent:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 169, 137, 1),
+    rgba(10, 138, 109, 0.98)
+  ) !important;
+  box-shadow: 0 14px 40px rgba(18, 201, 155, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-outline-accent {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.25),
+    rgba(18, 201, 155, 0.12)
+  ) !important;
+  color: var(--accent) !important;
+  border: 1.5px solid var(--accent) !important;
+  box-shadow: inset 0 -2px 8px rgba(18, 201, 155, 0.1),
+    0 6px 16px rgba(18, 201, 155, 0.15) !important;
+}
+
+.btn-outline-accent:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.95),
+    rgba(14, 169, 137, 0.88)
+  ) !important;
+  color: var(--bg-primary) !important;
+  box-shadow: 0 12px 36px rgba(18, 201, 155, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-success {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 1),
+    rgba(14, 169, 137, 0.95)
+  ) !important;
+  color: var(--bg-primary) !important;
+  box-shadow: 0 8px 24px rgba(18, 201, 155, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.btn-success:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 169, 137, 1),
+    rgba(10, 138, 109, 0.98)
+  ) !important;
+  box-shadow: 0 14px 40px rgba(18, 201, 155, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, #ff6b6b, #f24e4e) !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgba(255, 107, 107, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-danger:hover {
+  background: linear-gradient(180deg, #f24e4e, #e63946) !important;
+  box-shadow: 0 14px 40px rgba(255, 107, 107, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.btn-warning {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.85),
+    rgba(14, 169, 137, 0.75)
+  ) !important;
+  color: var(--bg-primary) !important;
+  box-shadow: 0 8px 24px rgba(18, 201, 155, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+.btn-warning:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.95),
+    rgba(14, 169, 137, 0.88)
+  ) !important;
+  box-shadow: 0 12px 36px rgba(18, 201, 155, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.btn-action {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.2),
+    rgba(18, 201, 155, 0.08)
+  ) !important;
+  border: 1px solid rgba(18, 201, 155, 0.35) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 -2px 6px rgba(18, 201, 155, 0.1),
+    0 6px 16px rgba(18, 201, 155, 0.12) !important;
+}
+
+.btn-action:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.4),
+    rgba(18, 201, 155, 0.2)
+  ) !important;
+  border-color: rgba(18, 201, 155, 0.6) !important;
+  color: var(--accent) !important;
+  box-shadow: 0 10px 28px rgba(18, 201, 155, 0.22),
+    inset 0 -2px 6px rgba(18, 201, 155, 0.15) !important;
+}
+
+.btn-apply {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 1),
+    rgba(14, 169, 137, 0.95)
+  ) !important;
+  color: var(--bg-primary) !important;
+  box-shadow: 0 6px 18px rgba(18, 201, 155, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+}
+
+.btn-apply:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(14, 169, 137, 1),
+    rgba(10, 138, 109, 0.98)
+  ) !important;
+  box-shadow: 0 10px 28px rgba(18, 201, 155, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-delete {
+  background: linear-gradient(180deg, #ff6b6b, #f24e4e) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(255, 107, 107, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(180deg, #f24e4e, #e63946) !important;
+  box-shadow: 0 10px 28px rgba(255, 107, 107, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+
+.logout-btn {
+  background: linear-gradient(
+    180deg,
+    rgba(225, 255, 229, 0.12),
+    rgba(225, 255, 229, 0.05)
+  ) !important;
+  border: 1px solid rgba(225, 255, 229, 0.25) !important;
+  color: var(--text) !important;
+  box-shadow: inset 0 -1px 4px rgba(18, 201, 155, 0.08),
+    0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(18, 201, 155, 0.3),
+    rgba(18, 201, 155, 0.12)
+  ) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 8px 22px rgba(18, 201, 155, 0.18),
+    inset 0 -1px 4px rgba(18, 201, 155, 0.1) !important;
+}
+
+/* Force button text to become white on hover/focus across the site */
+.btn:not(:disabled):hover,
+.btn:not(:disabled):focus,
+.btn:not(:disabled):active,
+.btn:not(:disabled):focus-visible {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-decoration: none !important;
+  transition: color var(--transition) !important;
+}
+
+/* Ensure icons inside buttons also switch to white on hover */
+.btn:not(:disabled):hover i,
+.btn:not(:disabled):focus i {
+  color: #ffffff !important;
+}
+
+/* Default: make button text (and icons) black before hover */
+.btn {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+.btn i {
+  color: inherit !important;
+}
+
+/* Exceptions: buttons that should remain light text (danger, accent where already white) */
+.btn-danger,
+.btn-delete {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ===== FORCE TEXT COLORS TO WHITE/LIGHT ===== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+div,
+td,
+th,
+li,
+label,
+a {
+  color: var(--text) !important;
+}
+
+.stat-card .stat-label {
+  color: var(--muted) !important;
+}
+
+.page-header {
+  color: var(--accent) !important;
+}
+
+a,
+a:visited {
+  color: var(--accent) !important;
+}
+
+a:hover {
+  color: var(--accent-dark) !important;
+}
